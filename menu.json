@@ -3686,6 +3686,17 @@
           "priceGlass": ""
         },
         {
+          "id": "gs4",
+          "name": "찰랑",
+          "icon": "",
+          "spec": "소주",
+          "badge": "new",
+          "badgeText": "신메뉴",
+          "desc": "",
+          "priceBottle": "5,000",
+          "priceGlass": ""
+        },
+        {
           "id": "gb1",
           "name": "카스",
           "icon": "",
