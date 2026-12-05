@@ -515,7 +515,10 @@
     saveCart(); paintCounts();
     toast('담았어요 · ' + String(item.name).replace(/^[\s↳└ㄴ∟·\-]+/, '') + (o.opt ? ' ' + o.opt : ''));
     barEl.classList.remove('od-bump'); void barEl.offsetWidth; barEl.classList.add('od-bump');
-    ev('order_add', { item_id: item.id, opt: o.opt, table: T });
+    var addP = { item_id: item.id, item_name: String(item.name).replace(/^[\s↳└ㄴ∟·\-]+/, '').trim().slice(0, 40), opt: o.opt, table: T,
+      quantity: 1, currency: 'KRW', category_id: sec.id, category_name: sec.title };
+    if (o.price > 0) { addP.price = o.price; addP.value = o.price; }   // 시가·가격 없음이면 금액 생략
+    ev('order_add', addP);
     return true;
   }
 
@@ -742,7 +745,10 @@
     if (!pend || sending) return;
     sending = true;
     showResult('wait', '보내는 중…', [TABLE_NAME + ' 주문을 계산대로 보내고 있어요']);
-    ev('order_send', { table: T, lines: pend.payload.items.length, retry: isRetry ? 1 : 0 });
+    var sendP0 = { table: T, lines: pend.payload.items.length, retry: isRetry ? 1 : 0 };
+    try { var q0 = 0, v0 = 0, ok0 = true; pend.payload.items.forEach(function (l) { q0 += l.qty; if (l.price > 0) v0 += l.price * l.qty; else ok0 = false; });
+      sendP0.items_count = pend.payload.items.length; sendP0.quantity = q0; sendP0.currency = 'KRW'; if (ok0 && v0 > 0) sendP0.value = v0; } catch (e) {}
+    ev('order_send', sendP0);
     var timer, settled = false;
     // SDK 불러오기까지 포함한 전체를 8초 제한과 경쟁
     var sendP = backend().then(function (b) { return b.send(pend.id, pend.payload); });
@@ -774,12 +780,22 @@
       });
   }
 
+  var counted = {};   // 이미 order_ok 로 금액을 보낸 주문 id(중복 집계 방지)
   function arrived(pend, already) {
     sending = false;
     lsSet(LAST_KEY, String(Date.now()));
     pendDel();
     cart = []; memo = ''; adultOk = false; saveCart(); paintCounts();
-    ev('order_ok', { table: T, already: already ? 1 : 0 });
+    var okP = { table: T, already: already ? 1 : 0 };
+    try {
+      var its = (pend.payload && pend.payload.items) || [], qSum = 0, vSum = 0, priced = true;
+      its.forEach(function (l) { qSum += l.qty; if (l.price > 0) vSum += l.price * l.qty; else priced = false; });
+      okP.items_count = its.length; okP.quantity = qSum; okP.currency = 'KRW'; okP.transaction_id = pend.id;
+      if (counted[pend.id]) okP.already = 1;                    // 같은 주문 두 번째 보고 = 금액 제외
+      else if (priced && vSum > 0) okP.value = vSum;           // 시가 품목이 섞이면 금액 생략
+      counted[pend.id] = 1;
+    } catch (e) {}
+    ev('order_ok', okP);
     histAdd(pend); paintCounts();
     var rb = document.querySelector('.review-bar'), links = '';
     if (rb) rb.querySelectorAll('a.naver, a.insta').forEach(function (a) {
