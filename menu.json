@@ -3717,6 +3717,54 @@
           "desc": "운전하시는 분, 술을 드시지 않는 분도 함께 건배하실 수 있습니다",
           "priceBottle": "5,000",
           "priceGlass": ""
+        },
+        {
+          "id": "dr1",
+          "name": "코카콜라",
+          "icon": "",
+          "spec": "탄산음료",
+          "group": "음료",
+          "badge": "",
+          "badgeText": "",
+          "desc": "",
+          "priceBottle": "3,000",
+          "priceGlass": ""
+        },
+        {
+          "id": "dr2",
+          "name": "펩시 제로 라임",
+          "icon": "",
+          "spec": "탄산음료",
+          "group": "음료",
+          "badge": "",
+          "badgeText": "",
+          "desc": "",
+          "priceBottle": "3,000",
+          "priceGlass": ""
+        },
+        {
+          "id": "dr3",
+          "name": "스프라이트",
+          "icon": "",
+          "spec": "탄산음료",
+          "group": "음료",
+          "badge": "",
+          "badgeText": "",
+          "desc": "",
+          "priceBottle": "3,000",
+          "priceGlass": ""
+        },
+        {
+          "id": "dr4",
+          "name": "싱하 탄산수",
+          "icon": "",
+          "spec": "탄산수",
+          "group": "음료",
+          "badge": "",
+          "badgeText": "",
+          "desc": "",
+          "priceBottle": "3,000",
+          "priceGlass": ""
         }
       ],
       "hidden": true,
