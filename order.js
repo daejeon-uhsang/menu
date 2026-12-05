@@ -294,7 +294,7 @@
   var bannerEl, barEl, sheetEl, dimEl, toastEl;
   function start(md) {
     var link = document.createElement('link');
-    link.rel = 'stylesheet'; link.href = 'order.css?v=20261113a';
+    link.rel = 'stylesheet'; link.href = 'order.css?v=20261205a';
     document.head.appendChild(link);
     document.body.classList.add('od-on');
     md.sections.forEach(function (sec) {
@@ -352,6 +352,37 @@
       li.classList.add('od-has-add'); added = true;
     });
     if (added) paintCounts();
+  }
+  /* ---------- 어울리는 술 카드(.pb-pick) '이 술 담기' (12/5 d20261205-07) ---------- */
+  function pickLabel(b) {
+    var n = pairQty(b.dataset.odId, b.dataset.opt);
+    return esc(b.dataset.lbl) + (n ? '<span class="od-cnt">' + n + '</span>' : '');
+  }
+  function decoratePick() {
+    document.querySelectorAll('#scon .pb-pick').forEach(function (pick) {
+      if (pick.querySelector('.od-pick-add')) return;
+      var go = pick.querySelector('.pb-go'); if (!go) return;
+      var r = INDEX[go.dataset.go]; if (!r || r.item.soldout) return;
+      var opts = parseOpts(r.item).filter(function (o) { return o.price > 0; });
+      if (!opts.length) opts = parseOpts(r.item);
+      var wrap = document.createElement('div');
+      wrap.className = 'od-pick-add' + (opts.length === 1 ? ' od-one' : '');
+      opts.forEach(function (o) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'od-pick-btn'; b.dataset.odId = r.item.id; b.dataset.opt = o.opt;
+        b.dataset.lbl = opts.length === 1 ? '이 술 담기' + (o.price > 0 ? ' · ' + o.price.toLocaleString('ko-KR') : '') : (o.opt || '기본') + ' 담기';
+        b.setAttribute('aria-label', r.item.name + ' ' + (o.opt || '') + ' 담기');
+        b.innerHTML = pickLabel(b);
+        b.addEventListener('click', function (e) {
+          e.stopPropagation();   // 카드 안 클릭이 소믈리에 열기·닫기로 번지지 않게
+          if (!addToCart(r.item, r.sec, o)) return;
+          var fo = b.closest('[data-item-id]');
+          ev('sommelier_add', { item_name: fo && INDEX[fo.dataset.itemId] ? String(INDEX[fo.dataset.itemId].item.name).slice(0, 40) : '', drink_id: r.item.id, opt: o.opt, table: T });
+        });
+        wrap.appendChild(b);
+      });
+      go.parentNode.insertBefore(wrap, go);
+    });
   }
   function hookPairing() {
     var tries = 0;
@@ -457,6 +488,7 @@
   function decorateAll() {
     ensureGeneral();
     ensureDrinkChip();
+    decoratePick();
     document.querySelectorAll('#scon [data-item-id]').forEach(function (el) {
       var r = INDEX[el.dataset.itemId];
       if (r) syncMs(el, r);
@@ -510,7 +542,7 @@
     } else {
       if (cart.length >= MAX_LINES) { toast('한 번에 ' + MAX_LINES + '가지까지 보낼 수 있어요'); return false; }
       cart.push({ key: key, id: item.id, name: (String(item.name).replace(/^[\s↳└ㄴ∟·\-]+/, '').trim() || String(item.name)).slice(0, 40), opt: o.opt, price: o.price, qty: 1,
-        alc: /^s/.test(sec.id) || ALC_RE.test(item.name), sauce: /간장/.test(item.spec || '') && /마라/.test(item.spec || '') });
+        alc: (/^s/.test(sec.id) && item.group !== '음료') || ALC_RE.test(item.name), sauce: /간장/.test(item.spec || '') && /마라/.test(item.spec || '') });
     }
     saveCart(); paintCounts();
     toast('담았어요 · ' + String(item.name).replace(/^[\s↳└ㄴ∟·\-]+/, '') + (o.opt ? ' ' + o.opt : ''));
@@ -536,6 +568,10 @@
     document.querySelectorAll('.od-pair-add').forEach(function (b) {
       var n = pairQty(b.dataset.odId, b.dataset.opt), html = '담기' + (n ? '<span class="od-cnt">' + n + '</span>' : '');
       if (b.innerHTML !== html) b.innerHTML = html;  // 같으면 건드리지 않음(관찰자 무한 반복 방지)
+    });
+    document.querySelectorAll('.od-pick-btn').forEach(function (b) {
+      var html = pickLabel(b);
+      if (b.innerHTML !== html) b.innerHTML = html;  // 같으면 건드리지 않음(관찰자 반복 방지)
     });
     if (!barEl) return;
     var n = cartCount();

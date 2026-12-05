@@ -146,6 +146,11 @@ body.od-lock #en-link,body.od-lock .bot-fab,body.od-lock .back-btn,body.od-lock 
 .od-pair-add .od-cnt{display:inline-block;margin-left:6px;padding:0 7px;border-radius:10px;background:#fff;color:var(--crimson,#7a1414);font-size:13px;}
 .bot-m .og-steps li.od-has-add{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;}
 .bot-m .og-steps li.od-has-add .og-n{flex-basis:100%;}
+/* 어울리는 술 카드의 '이 술 담기' */
+.od-pick-add{display:flex;gap:8px;margin:6px 0 2px;}
+.od-pick-btn{flex:1 1 0;font:inherit;font-size:16px;font-weight:700;min-height:44px;padding:0 10px;border:none;border-radius:22px;background:var(--crimson,#7a1414);color:#fff;cursor:pointer;touch-action:manipulation;}
+.od-pick-btn .od-cnt{display:inline-block;margin-left:6px;padding:0 7px;border-radius:10px;background:#fff;color:var(--crimson,#7a1414);font-size:14px;}
+@media (prefers-color-scheme:dark){.od-pick-btn{background:#7a1414!important;color:#fff!important;}.od-pick-btn .od-cnt{background:#fff!important;color:#7a1414!important;}}
 /* 담은 메뉴 줄 1단 */
 .od-line-c{padding:8px 0;align-items:center;}
 .od-line-c .od-up b{color:var(--ink,#180e00);}
