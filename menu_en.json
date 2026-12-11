@@ -17,20 +17,16 @@
 "f102":["+ Boiled Liver","Add-on topping","Only with your first stir-fry order"],
 "f102b":["+ Pasta Noodles","Add-on topping","Great if you like aglio e olio! Only with your first stir-fry order"],
 "f110":["Hanwoo Mungtigi (Fresh Raw Beef)","Same-day slaughtered, still-warm Korean beef · Reserve at least 1 day ahead","Thick-cut raw beef from cattle slaughtered that very morning in Sangju. Chewy, fresh texture before the meat sets.\n\nPrepared only for guests who reserve at least one day in advance. Please leave a note with your Naver booking or call the store."],
-"f108b":["Raw Beef Brisket Sashimi (Chadol)","Thinly sliced raw Hanwoo brisket","Paper-thin raw beef brisket. Try wrapping a piece of Mungtigi in it for two textures in one bite."],
 "f106":["Royal Hanwoo 1++ Yukhoe (Beef Tartare)","Cut: top round (1++ Hanwoo cow)","Korean beef tartare seasoned with our house soy sauce fermented with traditional nuruk, sliced pear, egg yolk and fresh sesame oil."],
 "f106b":["Hanwoo 1++ Yuk-sashimi (Raw Beef Sashimi)","Cut: top round (1++ Hanwoo cow)","Premium Korean beef sliced raw with no seasoning — the pure taste of the meat."],
 "f201b":["Minari, Clam & Fish Cake Hot Soup","Cheongdo minari · Uljin clams · Busan premium fish cakes","Fish cakes made with rice flour and 90%+ Alaska pollock, no wheat flour."],
-"f109":["Royal Napa Cabbage Dumplings","","A royal court dish from the drama 'Dae Jang Geum'. Reservation only — please request before 5 PM on the day."],
+"f109":["Royal Napa Cabbage Dumplings","Reserve at least 1 day ahead","A royal court dish from the drama 'Dae Jang Geum'. 'Sungchae' is the old Korean word for napa cabbage.\n\nPrepared only for guests who reserve at least one day in advance. Please leave a note with your Naver booking or call the store."],
 "f201":["Shrimp & Squid Chive Pancake","Shrimp · squid","Savory Korean pancake with whole shrimp, squid, chives, chili and onion"],
 "f202":["Cold Buckwheat Noodles with Perilla Oil","","Chilled buckwheat noodles tossed in nutty perilla oil"],
 "f203":["Fish Cake Udon","Busan premium fish cakes","Thick udon noodles in our clam broth with premium fish cakes"],
-"f203o1":["+ Clams","Add-on topping","For Fish Cake Udon only"],
-"f203o2":["+ Cheongdo Minari","Add-on topping","For Fish Cake Udon only"],
 "f203b":["Kimchi & Fried Tofu Udon","Kimchi · fried tofu · thick udon","A warm bowl of udon with kimchi and fried tofu"],
 "f204":["Tteokbokki (Spicy Rice Cakes)","Add cheese +3,000",""],
 "f204b":["+ Cheese Add-on","Add-on topping","Add to your tteokbokki"],
-"f206":["Pollock Roe Mayo Rice Ball","",""],
 "f301":["Royal Five-Treat Dessert Platter","Candied kumquat · yakgwa · candied walnut · candied bellflower root · cheese-dried persimmon roll","Five traditional royal court sweets"],
 "f302":["Eosang Bingsu","Master's yakgwa + vanilla ice cream + triple berry","Our signature shaved ice: traditional honey cookie (yakgwa) with vanilla ice cream and berries"],
 "f402":["Traditional Liquor Flight (Yakju / Cheongju)","3 kinds","Compare 3 selected clear rice wines"],
@@ -116,6 +112,7 @@
 "i71":["Surok Signature Blend CS","59% · PX + tawny port + red wine casks | glass 30ml","Natural color, non-chill filtered"],
 "byungport1":["Byeongyeong Memory Port Cask No.1","61.2% | glass 30ml","Barley soju aged 4.5 years in ruby port cask"]
 },
+"combos":{"f1":{"label":"Our recommended pairing","text":"One in three tables that order the stir-fried blood sausage & offal add this pairing.","cond":"Pasta noodles can be added only with your first stir-fry order."}},
 "badges":{"시그니처":"Signature","대표메뉴":"Best","신메뉴":"New","하루 전 예약":"Reserve 1 day ahead","예약 전용":"Reservation only","궁중정통":"Royal","명주":"Classic","하우스":"House","화제":"Popular","한정판":"Limited","국제 수상":"Award","IWSC 수상":"Award","4,500병 한정":"Limited","국빈 만찬주":"State dinner","남북정상 만찬주":"Summit","SFWSC 더블골드":"Double Gold","61호 명인":"Master","식품명인 13호":"Master","우리술 품평회 대상":"Grand Prize","2024 우리술 품평회 대상":"Grand Prize"},
-"origins":{"title": "Country of Origin", "cols": ["Ingredient", "Origin", "Used in"], "kind": "Type of meat", "note": "Origins are also written on the chalkboard in the store. They may change with supply, and we update them right away.", "refLabel": "For reference (not legally required items)", "items": {"쇠고기": "Beef", "돼지고기(내장·순대)": "Pork (offal · sundae)", "쌀": "Rice", "배추김치": "Napa cabbage kimchi", "오징어": "Squid", "명태알(명란)": "Pollock roe (myeongran)", "조개(명주조개·비단조개)": "Clams (surf clam · Venus clam)", "어묵(어육)": "Fish cake (fish meat)", "새우": "Shrimp"}, "values": {"국내산": "Korea", "한우": "Hanwoo (Korean native cattle)", "배추: 국내산, 고춧가루: 중국산": "Cabbage: Korea, Red pepper powder: China", "러시아산": "Russia", "미국산(알래스카)": "USA (Alaska)", "베트남산": "Vietnam"}}
+"origins":{"title": "Country of Origin", "cols": ["Ingredient", "Origin", "Used in"], "kind": "Type of meat", "note": "Origins are also written on the chalkboard in the store. They may change with supply, and we update them right away.", "refLabel": "For reference (not legally required items)", "items": {"쇠고기": "Beef", "돼지고기(내장·순대)": "Pork (offal · sundae)", "배추김치": "Napa cabbage kimchi", "오징어": "Squid", "조개(명주조개·비단조개)": "Clams (surf clam · Venus clam)", "어묵(어육)": "Fish cake (fish meat)", "새우": "Shrimp"}, "values": {"국내산": "Korea", "한우": "Hanwoo (Korean native cattle)", "배추: 국내산, 고춧가루: 중국산": "Cabbage: Korea, Red pepper powder: China", "러시아산": "Russia", "미국산(알래스카)": "USA (Alaska)", "베트남산": "Vietnam"}}
 }

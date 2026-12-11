@@ -35,6 +35,16 @@ h2{font-family:Georgia,serif;font-size:18px;border-bottom:1.5px solid var(--ink)
 .price{white-space:pre-line}.price small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
 .badge{display:inline-block;font-size:10.5px;background:var(--crimson);color:#fff;padding:1px 5px;border-radius:2px;vertical-align:middle;margin-left:4px;font-weight:500}
 .addon .name{font-size:14px;font-weight:600}
+.combo{margin:8px 0 6px;padding:10px 12px;border:1px solid var(--div);border-left:3px solid var(--crimson);background:var(--paper2);border-radius:6px}
+.combo-l{font-size:14px;font-weight:700;color:var(--crimson);letter-spacing:.5px}
+.combo ul{list-style:none;margin:2px 0 0;padding:0}
+.combo li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;border-bottom:1px dashed var(--div)}
+.combo li:last-child{border-bottom:none}
+.combo a{color:var(--ink);font-weight:700;font-size:16px;min-height:44px;display:flex;align-items:center;text-underline-offset:3px;text-decoration-color:var(--div);overflow-wrap:anywhere}
+.combo .cp{font-weight:700;font-size:15px;text-align:right;white-space:pre-line}
+.combo .ct{font-size:15px;color:var(--ink);line-height:1.55;margin-top:6px}
+.combo .cc{font-size:13px;color:var(--muted);line-height:1.5;margin-top:2px}
+.item{scroll-margin-top:150px}.item:target{background:rgba(184,130,10,.12)}
 footer{text-align:center;font-size:12px;color:var(--muted);padding:24px 16px}
 .orig{margin:28px 0 0;padding:16px 12px 12px;border:1.5px solid var(--ink);background:var(--paper2)}
 .orig h2{text-align:center;border-bottom:none;margin-bottom:10px}
@@ -71,6 +81,14 @@ Promise.all([fetch("menu.json",{cache:"no-store"}).then(function(r){return r.jso
     if(sec.hidden||!sec.items||!sec.items.length)return;
     var st=(en.sections||{})[sec.id]||[sec.title,sec.note||""];
     var h='<section id="'+xe(sec.id)+'"><h2>'+xe(st[0])+'</h2>'+(st[1]?'<div class="note">'+xe(st[1])+'</div>':'');
+    // 12/11 d20261211-16: recommended pair card (names/prices from menu.json + menu_en.json, no total/set price; hidden if an id is missing or sold out)
+    var cb=sec.combo,ce=((en.combos||{})[sec.id])||{};
+    if(cb&&cb.items&&cb.items.length){
+      var ci=cb.items.map(function(r){var f=null;sec.items.forEach(function(it){if(it.id===r.id)f=it;});if(!f)d.sections.forEach(function(s2){(s2.items||[]).forEach(function(it){if(it.id===r.id)f=it;});});return f;});
+      if(ci.every(function(it){return it&&!it.soldout;})){
+        h+='<div class="combo"><div class="combo-l">'+xe(ce.label||"Recommended pairing")+'</div><ul>'+ci.map(function(it){var t2=(en.items||{})[it.id];var n2=(t2?t2[0]:it.name).replace(/^\+\s*/,"").replace(/^↳\s*/,"");return '<li><a href="#it-'+xe(it.id)+'">'+xe(n2)+'</a><span class="cp">'+xe(pr(it.priceGlass||it.priceBottle||""))+'</span></li>';}).join("")+'</ul>'+(ce.text?'<div class="ct">'+xe(ce.text)+'</div>':'')+(ce.cond?'<div class="cc">'+xe(ce.cond)+'</div>':'')+'</div>';
+      }
+    }
     sec.items.forEach(function(it){
       var t=(en.items||{})[it.id],nm=t?t[0]:it.name,sp=t?t[1]:it.spec,ds=t?t[2]:it.desc;
       var bg=it.badgeText?((en.badges||{})[it.badgeText]||""):"";
@@ -79,7 +97,7 @@ Promise.all([fetch("menu.json",{cache:"no-store"}).then(function(r){return r.jso
       else if(it.priceBottle)p=xe(pr(it.priceBottle));
       else if(it.priceGlass)p=xe(it.priceGlass);
       var addon=/^↳/.test(it.name);
-      h+='<div class="item'+(addon?' addon':'')+'"><div><div class="name">'+xe(nm)+(bg?'<span class="badge">'+xe(bg)+'</span>':'')+' <span class="kn">'+xe(it.name.replace(/^↳\s*/,""))+'</span></div>'+(sp?'<div class="spec">'+xe(sp)+'</div>':'')+(ds?'<div class="desc">'+xe(ds)+'</div>':'')+'</div><div class="price">'+p+'</div></div>';
+      h+='<div class="item'+(addon?' addon':'')+'" id="it-'+xe(it.id)+'"><div><div class="name">'+xe(nm)+(bg?'<span class="badge">'+xe(bg)+'</span>':'')+' <span class="kn">'+xe(it.name.replace(/^↳\s*/,""))+'</span></div>'+(sp?'<div class="spec">'+xe(sp)+'</div>':'')+(ds?'<div class="desc">'+xe(ds)+'</div>':'')+'</div><div class="price">'+p+'</div></div>';
     });
     main.insertAdjacentHTML("beforeend",h+'</section>');
     var l=document.createElement("a");l.href="#"+sec.id;l.textContent=st[0];nav.appendChild(l);
