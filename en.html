@@ -73,7 +73,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:24px 16px}
 <footer>Daejeon Eosang 大廃漁床 · @daejeon_uhsang</footer>
 <script>
 (function(){
-function xe(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function xe(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
 function pr(s){return String(s||"").replace(/ \/ /g,"\n").replace(/소 /g,"S ").replace(/중 /g,"M ").replace(/일반 /g,"Regular ").replace(/특 /g,"Special ");}
 Promise.all([fetch("menu.json",{cache:"no-store"}).then(function(r){return r.json();}),fetch("menu_en.json",{cache:"no-store"}).then(function(r){return r.json();})]).then(function(a){
   var d=a[0],en=a[1],nav=document.getElementById("nav"),main=document.getElementById("main");
