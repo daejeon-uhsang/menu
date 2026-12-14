@@ -28,7 +28,7 @@ fbq('init','947247381331447');fbq('track','PageView');}
 /* 고객 여정 측정: 페이지 종류·유입 경로 태그, 바깥 링크·전화·검색 이벤트 (GA4 + Clarity 공통) */
 (function(){
   var ptype='faq';
-  function ev(n,p){try{gtag('event',n,p||{});}catch(e){} try{clarity('event',n);}catch(e){} try{if(window.fbq){var u=(p&&p.link_url)||'';if(n==='naver_click'&&/booking/.test(u))fbq('track','Lead');else if(n==='call_click')fbq('track','Contact');else if(n==='search')fbq('track','Search',{search_string:(p&&p.search_term)||''});}}catch(e){}}
+  function ev(n,p){try{gtag('event',n,p||{});}catch(e){} try{clarity('event',n);}catch(e){} try{if(window.fbq){var u=(p&&p.link_url)||'';if(n==='naver_click'&&/booking/.test(u))fbq('track','Lead');else if(n==='call_click')fbq('track','Contact');else if(n==='search')fbq('track','Search');}}catch(e){}}
   window.uhEv=ev;
   var ref='';try{ref=document.referrer?new URL(document.referrer).hostname:'';}catch(e){}
   var entry=!ref?'direct_or_qr':(ref===location.hostname?'internal':ref.replace(/^www\./,''));
@@ -95,7 +95,7 @@ a{color:inherit}
 <section><h2>예약 시간보다 늦거나 시간을 바꾸고 싶어요.</h2><p>늦게 도착하시거나 예약 시간을 바꾸셔야 하면 매장으로 전화(0507-1382-0414) 주세요.</p></section>
 <section><h2>더 자세한 안내</h2><p><a href="guide/sindaebang-2cha.html">신대방역 2차 술집, 새벽 2시까지 여는 전통주 한식주점</a></p><p><a href="guide/hanwoo-mungtigi.html">한우 뭉티기, 서울 신대방역에서 먹으려면</a></p><p><a href="guide/jeontongju-beginner.html">전통주 처음이라면: 막걸리·약주·증류식 소주 고르는 법</a></p><p><a href="guide/year-end-party.html">신대방역 송년회 장소, 12/24·12/31도 여는 전통주 술집</a></p></section>
 <div class="cta"><a class="main" href="https://m.booking.naver.com/booking/6/bizes/1058283">네이버 예약</a><a href="tel:+82-507-1382-0414">전화 0507-1382-0414</a><a href="https://map.naver.com/p/entry/place/1646646595">지도·길찾기</a></div>
-<footer><a href="./">메뉴판 보기</a> · <a href="./faq.html">자주 묻는 질문</a> · 최종 갱신 2026-12-14<br>방문 통계와 광고 성과 측정을 위해 Google Analytics, Microsoft Clarity, Meta 픽셀을 사용하며, 이때 쿠키와 접속 기록(방문 페이지, 기기, 대략적 지역, IP 주소 등)이 Google·Microsoft·Meta(미국 등 해외 서버)에 전달·처리될 수 있습니다. 이 목적 외에는 쓰지 않으며 이름·연락처는 받지 않습니다. 쿠키는 브라우저 설정에서 차단·삭제할 수 있고, Google Analytics는 Google 제공 차단 도구(<a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">tools.google.com/dlpage/gaoptout</a>)로 거부할 수 있습니다. 문의: <a href="tel:+82-507-1382-0414">0507-1382-0414</a>. <a href="https://daejeon-uhsang.github.io/privacy.html">개인정보 처리 안내</a></footer>
+<footer><a href="./">메뉴판 보기</a> · <a href="./faq.html">자주 묻는 질문</a> · 최종 갱신 2026-12-14<br>방문 통계·화면 흐름 분석·광고 성과 측정을 위해 Google Analytics, Microsoft Clarity, Meta 픽셀을 사용하며, 쿠키와 접속 기록(방문 페이지, 기기, 대략적 지역, IP 주소, 화면에서 누른 흐름)이 Google·Microsoft·Meta(미국 등 해외 서버)에 전달됩니다. 이름·연락처는 받지 않습니다. 거부 방법과 자세한 내용은 <a href="https://daejeon-uhsang.github.io/privacy.html">개인정보 처리 안내</a>를 참고해 주세요. 문의: <a href="tel:+82-507-1382-0414">0507-1382-0414</a>.</footer>
 </main>
 </body>
 </html>
