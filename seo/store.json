@@ -89,7 +89,7 @@
     ],
     "_설명": "8일차 신뢰 장치·사회적 증거. 숫자는 asOf 날짜와 함께만 표시. 갱신 시 날짜도 바꿀 것."
   },
-  "retiredPagesEnabled": true,
+  "retiredPagesEnabled": false,
   "bookingUrl": "https://m.booking.naver.com/booking/6/bizes/1058283",
   "mainFaq": [
     "주차할 수 있나요?",
