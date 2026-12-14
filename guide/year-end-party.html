@@ -11,7 +11,7 @@
   gtag('js', new Date());
   /* 사장님·직원 기기: 주소에 ?staff=1 로 한 번 열면 이후 방문은 내부 트래픽으로 표시(GA 데이터 필터로 제외) */
   window.uhStaff=false;var uhStaff=false;try{if(/[?&]staff=1/.test(location.search))localStorage.setItem('uh_staff','1');if(/[?&]staff=0/.test(location.search))localStorage.removeItem('uh_staff');uhStaff=window.uhStaff=localStorage.getItem('uh_staff')==='1'||location.hostname!=='daejeon-uhsang.github.io';}catch(e){}
-  gtag('config', 'G-5HZ7QFKDK9', uhStaff?{traffic_type:'internal'}:{});
+  gtag('config', 'G-5HZ7QFKDK9', uhStaff?{traffic_type:'internal',allow_google_signals:false,allow_ad_personalization_signals:false}:{allow_google_signals:false,allow_ad_personalization_signals:false});
 </script>
 <!-- Meta Pixel (데이터 세트 '대전어상') — 사장님·직원 기기(?staff=1)와 테스트 주소에서는 불러오지 않음 -->
 <script>
@@ -88,7 +88,7 @@ a{color:inherit}
 <section><h2>뭐 시키면 되나요?</h2><p>순대볶음으로 시작하는 모임: 백순대 내장볶음(소 25,000원, 중 35,000원)에 파스타 면사리(+2,000원)를 더해 드셔 보세요. 최근 1년 영수증에서 순대볶음 주문 10건 중 약 3건에 면사리가 함께 나갔습니다. 면사리는 순대볶음을 처음 주문할 때만 추가할 수 있습니다.</p><p>가볍게 시작하는 모임: 통새우오징어부추전(19,000원)이나 미나리 조개 어묵탕(32,000원)에 전통주를 곁들입니다. 통새우오징어부추전(예전 이름 해물전)과 미나리 조개 어묵탕은 주문 2건 중 1건 가까이 전통주를 함께 드셨습니다(최근 1년). 전통주가 처음이면 전통주 샘플러(약주, 청주) 3종(18,000원)부터 드셔 보세요.</p><p>생고기로 시작하는 모임: 궁중 한우 1++ 육회(35,000원)나 한우 암소 1++ 육사시미(35,000원)에 전통주를 곁들입니다. 한우뭉티기(중 45,000원)는 최소 하루 전까지 예약해 주세요(토요일 제외).</p></section>
 <section><h2>신대방역 술집으로 소규모 모임이나 2차도 되나요?</h2><p>됩니다. 4~6명 소모임이나 1차 뒤 2차로 오셔도 위 세 가지 중 하나를 고르시면 되고, 새벽 2시까지 엽니다(일요일은 24시까지).</p><p>기준일은 2026-12-14입니다. 메뉴와 가격은 바뀔 수 있어 예약 전에 메뉴판에서 한 번 더 확인해 주세요.</p></section>
 <div class="cta"><a class="main" href="https://m.booking.naver.com/booking/6/bizes/1058283">네이버 예약</a><a href="tel:+82-507-1382-0414">전화 0507-1382-0414</a><a href="https://map.naver.com/p/entry/place/1646646595">지도·길찾기</a></div>
-<footer><a href="../">메뉴판 보기</a> · <a href="../faq.html">자주 묻는 질문</a> · 최종 갱신 2026-12-14<br>방문 통계와 광고 성과 측정을 위해 Google Analytics, Microsoft Clarity, Meta 픽셀을 사용합니다.</footer>
+<footer><a href="../">메뉴판 보기</a> · <a href="../faq.html">자주 묻는 질문</a> · 최종 갱신 2026-12-14<br>방문 통계와 광고 성과 측정을 위해 Google Analytics, Microsoft Clarity, Meta 픽셀을 사용하며, 이때 쿠키와 접속 기록(방문 페이지, 기기, 대략적 지역, IP 주소 등)이 Google·Microsoft·Meta(미국 등 해외 서버)에 전달·처리될 수 있습니다. 이 목적 외에는 쓰지 않으며 이름·연락처는 받지 않습니다. 쿠키는 브라우저 설정에서 차단·삭제할 수 있고, Google Analytics는 Google 제공 차단 도구(<a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">tools.google.com/dlpage/gaoptout</a>)로 거부할 수 있습니다. 문의: <a href="tel:+82-507-1382-0414">0507-1382-0414</a>. <a href="https://daejeon-uhsang.github.io/privacy.html">개인정보 처리 안내</a></footer>
 </main>
 </body>
 </html>
