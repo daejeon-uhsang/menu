@@ -13,7 +13,7 @@ body.od-on .top-btn{bottom:calc(140px + env(safe-area-inset-bottom,0px))!importa
 body.od-on .bot-sheet{bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:1440;max-height:calc(100vh - 72px - env(safe-area-inset-bottom,0px) - 24px);padding-bottom:0;border-radius:16px 16px 0 0;}
 body.od-on .bot-fab[aria-expanded="true"]{display:none;}
 /* 첫 화면에서 메뉴까지 거리 줄이기(주문 모드에서만): 로고 작게, 가격 기준·예약/리뷰/인스타 줄은 숨김(리뷰·인스타는 주문 도착 화면으로) */
-body.od-on .pband,body.od-on .pband-b,body.od-on .h-haechi-img,body.od-on .h-divline,body.od-on .legend,body.od-on .review-bar,body.od-on .brand-intro{display:none!important;}
+body.od-on .h-haechi-img,body.od-on .h-divline,body.od-on .legend,body.od-on .review-bar,body.od-on .brand-intro{display:none!important;}
 body.od-on .header.main-header-block{padding-top:8px!important;padding-bottom:6px!important;margin:0!important;min-height:0!important;}
 body.od-on .h-logo-img{max-height:64px!important;width:auto!important;margin:0 auto!important;display:block;}
 body.od-on .h-sub{font-size:13px!important;margin:2px 0 0!important;}
