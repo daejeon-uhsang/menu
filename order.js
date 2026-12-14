@@ -128,7 +128,7 @@
         out += '<li' + (cx || e <= 0 ? ' class="od-vd"' : '') + '>' + esc(it.name) + (it.opt ? ' <em>' + esc(it.opt) + '</em>' : '') + ' <b>×' + (cx || e <= 0 ? it.qty : e) + '</b>'
           + (!cx && vv > 0 ? ' <span class="od-vtag">' + (e <= 0 ? '품절로 주문에서 빠졌어요 (직원 안내)' : esc(it.name) + ' ' + vv + '개 품절로 빠졌어요 (직원 안내)') + '</span>' : '') + '</li>';
       });
-      out += '</ul>' + (o.memo ? '<p class="od-hm">요청사항: ' + esc(o.memo) + '</p>' : '');
+      out += '</ul>' + (o.memo ? '<p class="od-hm" data-clarity-mask="True">요청사항: ' + esc(o.memo) + '</p>' : '');
       if (cx) out += '<button type="button" class="od-btn2" data-act="readd" data-oid="' + esc(o.id) + '">' + (lsGet('od_readd_' + o.id) ? '다시 담았어요 · 한 번 더 담기' : '다시 담기') + '</button>';
       out += '</div>';
     });
@@ -629,7 +629,7 @@
     its.forEach(function (it) {
       h += '<div class="od-line"><div><div class="od-nm">' + esc(it.name) + (it.opt ? '<em>' + esc(it.opt) + '</em>' : '') + '</div><div class="od-up">' + it.qty + '개</div></div><div class="od-lt">' + (it.price ? won(it.price * it.qty) : '') + '</div></div>';
     });
-    if (p.payload.memo) h += '<p class="od-note">요청사항: ' + esc(p.payload.memo) + '</p>';
+    if (p.payload.memo) h += '<p class="od-note" data-clarity-mask="True">요청사항: ' + esc(p.payload.memo) + '</p>';
     h += '<div class="od-sum"><span>합계</span><b>' + won(tot) + '</b></div></div>'
       + '<div class="od-foot"><button type="button" class="od-send" data-act="retry">다시 보내기</button>'
       + '<button type="button" class="od-btn2" data-act="cancelpend">이 주문 취소하고 새로 담기</button></div>';
@@ -651,7 +651,7 @@
     });
     if (cart.length) {
       var sauce = cart.some(function (l) { return l.sauce; });
-      h += '<div class="od-field"><label for="od-memo">요청사항 (선택)</label>'
+      h += '<div class="od-field" data-clarity-mask="True"><label for="od-memo">요청사항 (선택)</label>'
         + (sauce ? '<p class="od-sauce">백순대 내장볶음 양념(간장·매콤양념·마라 중 1가지)을 아래에 적어 주세요</p>' : '')
         + '<input id="od-memo" type="text" maxlength="' + MEMO_MAX + '" placeholder="' + (sauce ? '예: 양념은 매콤으로, 덜 맵게' : '예: 덜 맵게, 간장 양념으로') + '" value="' + esc(memo) + '" autocomplete="off" enterkeyhint="done">'
         + '<span class="od-count"><span id="od-mc">' + memo.length + '</span>/' + MEMO_MAX + '</span></div>';
