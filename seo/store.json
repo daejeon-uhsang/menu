@@ -89,5 +89,25 @@
     ],
     "_설명": "8일차 신뢰 장치·사회적 증거. 숫자는 asOf 날짜와 함께만 표시. 갱신 시 날짜도 바꿀 것."
   },
-  "retiredPagesEnabled": true
+  "retiredPagesEnabled": true,
+  "bookingUrl": "https://m.booking.naver.com/booking/6/bizes/1058283",
+  "mainFaq": [
+    "주차할 수 있나요?",
+    "예약은 어떻게 하나요?",
+    "단체 회식이나 모임도 가능한가요? 몇 명까지 되나요?"
+  ],
+  "recommend": {
+    "combo": [
+      "f101",
+      "f102b"
+    ],
+    "pairFood": [
+      "f201b",
+      "f201"
+    ],
+    "pairDrink": "f402",
+    "alias": {
+      "f201": "해물전"
+    }
+  }
 }
